@@ -1,1 +1,2 @@
-Welcome to the firepython-addon wiki!
+
+h2. FireLogger Protocol
