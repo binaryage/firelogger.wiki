@@ -204,6 +204,8 @@ Exception: Test exception",
 * ext_text - is not used, instead template is used, see again there is a hack with "_", expected is string, but in case of exception also "_" does the work
 * exc_frames - contains locals for all stack frames listed in exc_info[2]
 
+
+
 h4. And that's it!
 
 This protocol has started as a lazy serialization of Python log and exception structures. I know it is not very nice, but who cares? The project started as a quick hack to test if I can do it in a few hours. It worked but it took much more to get into in current state. But protocol stayed Pythonic. I'm open to extend or change this protocol if you need. Good luck.
