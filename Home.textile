@@ -1,6 +1,7 @@
 h2. FireLogger Protocol
 
 h3. Overview
+
 FireLogger content is sent from server to client via HTTP headers. To be safe it is BASE64 encoded UTF-8 JSON broken into multiple FireLogger headers. 
 
 <a href="http://cloud.github.com/downloads/darwin/firelogger/firebug-headers.png"><img src="http://cloud.github.com/downloads/darwin/firelogger/firebug-headers.png" width="600"/></a>
@@ -17,10 +18,10 @@ h3. Request Headers
 You have to take care about incoming request headers in your server side library:
 
 * X-FireLogger - presence of this header says that FireLogger is ready to receive your packets, value is FireLogger version
-  - you must emit packets only if you encounter this header
-  - you should warn user if there is version mismatch between your library and FireLogger
+  * you must emit packets only if you encounter this header
+  * you should warn user if there is version mismatch between your library and FireLogger
 
 * X-FireLoggerAuth - authentication token
-  - you should check against this token if you have password to protect server-side
+  * you should check against this token if you have password to protect server-side
 
 h3. Authorization
