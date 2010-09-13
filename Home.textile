@@ -28,7 +28,7 @@ You have to take care about incoming request headers in your server side library
 
 h3. Authentication
 
-The auth token is md5_hex(#FireLoggerPassword#<password>#), of course replace <password> with actual password.
+The auth token is md5_hex(#FireLoggerPassword#[password]#), of course replace [password] with actual password.
 * see "FirePython implementation":fpauth
 * see "FireLogger implementation":flauth
 
