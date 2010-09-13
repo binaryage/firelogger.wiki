@@ -24,4 +24,8 @@ You have to take care about incoming request headers in your server side library
 * X-FireLoggerAuth - authentication token
 ** you should check against this token if you have password to protect server-side
 
-h3. Authorization
+h3. Authentication
+
+The token is md5_hex(#FireLoggerPassword#<password>#), replace <password> with actual password.
+* see "FireLogger implementation":http://github.com/darwin/firelogger/blob/a06ad4e45f33f50cd91310ac518a5dfe8436b3ab/firefox/chrome/content/firelogger.js#L237
+* see "FirePython implementation":http://github.com/darwin/firepython/blob/34435b7eea4a12fd63a51ed227b154d502b63517/utils.py#L26
