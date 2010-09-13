@@ -200,8 +200,8 @@ Exception: Test exception",
 </code>
 </pre>
 
-* ext_info - array of 3 items (actually Python's exc_info structure), the last is list of stack frames, note: again wrapped in py/tuple which is not needed
-* ext_text - is not used, instead template is used, see again there is a hack with "_", expected is string, but in case of exception also "_" does the work
+* exc_info - array of 3 items (actually Python's exc_info structure), the last is list of stack frames, note: again wrapped in py/tuple which is not needed
+* exc_text - is not used, instead template is used, see again there is a hack with "_", expected is string, but in case of exception also "_" does the work
 * exc_frames - contains locals for all stack frames listed in exc_info[2]
 
 
