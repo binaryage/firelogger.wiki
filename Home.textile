@@ -1,5 +1,7 @@
 h2. FireLogger Protocol
 
+Hey boy! so you want to implement FireLogger support for your language?
+
 h3. Overview
 
 FireLogger content is sent from server to client via HTTP headers. To be safe it is BASE64 encoded UTF-8 JSON broken into multiple FireLogger headers. 
@@ -27,5 +29,8 @@ You have to take care about incoming request headers in your server side library
 h3. Authentication
 
 The token is md5_hex(#FireLoggerPassword#<password>#), replace <password> with actual password.
-* see "FireLogger implementation":http://github.com/darwin/firelogger/blob/a06ad4e45f33f50cd91310ac518a5dfe8436b3ab/firefox/chrome/content/firelogger.js#L237
-* see "FirePython implementation":http://github.com/darwin/firepython/blob/34435b7eea4a12fd63a51ed227b154d502b63517/utils.py#L26
+* see "FirePython implementation":fpauth
+* see "FireLogger implementation":flauth
+
+[flauth]:http://github.com/darwin/firelogger/blob/a06ad4e45f33f50cd91310ac518a5dfe8436b3ab/firefox/chrome/content/firelogger.js#L237
+[fpauth]:http://github.com/darwin/firepython/blob/34435b7eea4a12fd63a51ed227b154d502b63517/utils.py#L26
