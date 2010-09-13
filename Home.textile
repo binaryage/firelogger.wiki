@@ -1,11 +1,26 @@
 h2. FireLogger Protocol
 
+h3. Overview
 FireLogger content is sent from server to client via HTTP headers. To be safe it is BASE64 encoded UTF-8 JSON broken into multiple FireLogger headers. 
 
 <a href="http://cloud.github.com/downloads/darwin/firelogger/firebug-headers.png"><img src="http://cloud.github.com/downloads/darwin/firelogger/firebug-headers.png" width="600"/></a>
 
-Server can send multiple log packets in one response. That is why each FireLogger header has hex id which should be assigned by server (for example FirePython generates this as random ID).
+Server can send multiple JSONs in one response, I call it packets. That is why each FireLogger header has hex id which should be assigned by server for every new packet (for example FirePython generates this as random ID).
 
-There are two main reasons:
+These are main reasons:
 # we don't want to interfere with response content (it may be anything from HTML, javascript, CSS or unknown binary data)
-# to keep it simple and safe (opening other communication channel with server would be non-trivial - you know firewalls and such)
+# to keep it simple and safe (opening other communication channel with server would be from non-trivial to impossible - you know firewalls and such)
+# JSON is easy for FireLogger addon (Javascript) and every server-side environment has libraries for serialization into JSON, so no big deal here
+
+h3. Request Headers
+
+You have to take care about incoming request headers in your server side library:
+
+* X-FireLogger - presence of this header says that FireLogger is ready to receive your packets, value is FireLogger version
+  - you must emit packets only if you encounter this header
+  - you should warn user if there is version mismatch between your library and FireLogger
+
+* X-FireLoggerAuth - authentication token
+  - you should check against this token if you have password to protect server-side
+
+h3. Authorization
