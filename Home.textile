@@ -1,6 +1,6 @@
 h2. FireLogger Protocol
 
-Hey boy! so you want to implement FireLogger support for your favorite language?
+Hey you! so you want to implement FireLogger support for your favorite language?
 
 h3. Overview
 
