@@ -6,8 +6,6 @@ h3. Overview
 
 FireLogger content is sent from server to client via HTTP headers. To be safe it is BASE64 encoded UTF-8 JSON broken into multiple FireLogger headers. 
 
-<a href="http://cloud.github.com/downloads/darwin/firelogger/firebug-headers.png"><img src="http://cloud.github.com/downloads/darwin/firelogger/firebug-headers.png" width="600"/></a>
-
 Server can send multiple JSONs in one response, I call it packets. That is why each FireLogger header has hex id which should be assigned by server for every new packet (for example FirePython generates this as random ID).
 
 These are main reasons:
@@ -41,22 +39,19 @@ h3. Response
 You can render more packets into response, each with new id.
 
 Packet structure is following:
-<pre>
-<code>
+```js
 {
   errors: [...],  // optional
   logs: [...] // optional
 }
-</code>
-</pre>
+```
 
 * errors - array of internal exceptions (maybe you don't want to use this at all)
 * logs - array of actual log records
 
 h4. Example of packet with one log record is following:
 
-<pre>
-<code>
+```js
 {
   "logs": [{
     "args": {
@@ -98,8 +93,7 @@ h4. Example of packet with one log record is following:
     "message": "Dispatching / to {'action': u'index', 'controller': u'welcome'} (UnicodeMultiDict([(u'action', u'index'), (u'controller', u'welcome')]))"
   }]
 }
-</code>
-</pre>
+```
 
 h4. Important log fields:
 
@@ -120,8 +114,7 @@ In case of exception, FireLogger is able to provide back trace, call stack or ca
 
 <a href="http://cloud.github.com/downloads/darwin/firelogger/exception-example.png"><img src="http://cloud.github.com/downloads/darwin/firelogger/exception-example.png" width="600"></a>
 
-<pre>
-<code>
+```js
 {
   "logs": [{
     "args": {
@@ -201,8 +194,7 @@ Exception: Test exception",
     }]
   }]
 }
-</code>
-</pre>
+```
 
 * exc_info - array of 3 items (actually Python's exc_info structure), the last is list of stack frames, note: again wrapped in py/tuple which is not needed
 * exc_text - is not used, instead template is used, see again there is a hack with underscore, expected is string, but in case of exception underscore also does the work
